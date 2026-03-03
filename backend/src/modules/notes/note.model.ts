@@ -33,6 +33,11 @@ const noteSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
+        _lastModified: {
+        type: Date,
+        default: Date.now,
+        index: true,
+    },
     clientId: {
         type: String,
         unique: true,
