@@ -157,22 +157,22 @@ export default function ExpenseDashboard() {
                         <QuickAction
                             label="$ expense"
                             icon="minus-circle"
-                            onPress={() => console.log('Add expense')}
+                            onPress={() => {}}
                         />
                         <QuickAction
                             label="+ income"
                             icon="plus-circle"
-                            onPress={() => console.log('Add income')}
+                            onPress={() => {}}
                         />
                         <QuickAction
                             label="⟷ transfer"
                             icon="arrow-right-circle"
-                            onPress={() => console.log('Add transfer')}
+                            onPress={() => {}}
                         />
                         <QuickAction
                             label="# tags"
                             icon="layers"
-                            onPress={() => console.log('Manage categories')}
+                            onPress={() => {}}
                         />
                     </View>
                 </View>
@@ -181,7 +181,7 @@ export default function ExpenseDashboard() {
                 <View style={styles.recentSection}>
                     <View style={styles.recentHeader}>
                         <Text style={styles.sectionTitle}>{"→ recent"}</Text>
-                        <TouchableOpacity onPress={() => console.log('View all transactions')}>
+                        <TouchableOpacity onPress={() => {}}>
                             <Text style={styles.viewAll}>view_all →</Text>
                         </TouchableOpacity>
                     </View>
@@ -245,7 +245,7 @@ export default function ExpenseDashboard() {
             {/* Floating Action Button */}
             <TouchableOpacity
                 style={styles.fab}
-                onPress={() => console.log('Add transaction')}
+                onPress={() => {}}
             >
                 <Text style={{ fontSize: 28, color: '#fff' }}>+</Text>
             </TouchableOpacity>
