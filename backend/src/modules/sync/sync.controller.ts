@@ -54,10 +54,11 @@ class SyncController {
                         ...result,
                     });
                 } catch (error: any) {
+                    console.error('[Sync] Action execution error:', error);
                     failed.push({
                         actionId: action.id,
                         type: action.type,
-                        error: error.message,
+                        error: 'Action failed',
                     });
                 }
             }
@@ -74,7 +75,7 @@ class SyncController {
         } catch (error: any) {
             console.error('[Sync] Batch sync error:', error);
             res.status(500).json({
-                error: error.message || 'Batch sync failed',
+                error: 'Batch sync failed',
             });
         }
     }
@@ -99,7 +100,7 @@ class SyncController {
         } catch (error: any) {
             console.error('[Sync] Timeline sync error:', error);
             res.status(500).json({
-                error: error.message || 'Timeline sync failed',
+                error: 'Timeline sync failed',
             });
         }
     }
@@ -129,7 +130,7 @@ class SyncController {
         } catch (error: any) {
             console.error('[Sync] Get status error:', error);
             res.status(500).json({
-                error: error.message || 'Failed to get sync status',
+                error: 'Failed to get sync status',
             });
         }
     }
@@ -143,9 +144,10 @@ class SyncController {
                 version: '1.0.0',
             });
         } catch (error) {
+            console.error('[Sync] Health check error:', error);
             res.status(503).json({
                 status: 'unhealthy',
-                error: error instanceof Error ? error.message : 'Unknown error',
+                error: 'Health check failed',
             });
         }
     }
